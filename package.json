@@ -1,0 +1,14 @@
+{
+  "name": "hydrotrack",
+  "version": "1.0.0",
+  "description": "Progressive Web Application for tracking water and wellness habits",
+  "scripts": {
+    "install:all": "cmd.exe /c \"npm install --prefix backend && npm install --prefix frontend\"",
+    "dev": "concurrently \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\"",
+    "build": "cmd.exe /c \"npm run build --prefix backend && npm run build --prefix frontend\"",
+    "test": "npm run test --prefix backend"
+  },
+  "dependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
