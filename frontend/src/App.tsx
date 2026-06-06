@@ -807,6 +807,26 @@ function urlBase64ToUint8Array(base64String: string) {
                       </div>
                     </div>
                   </div>
+
+                  <div className="panel">
+                    <h3 className="panel-title">Announcements</h3>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                      {dbNotifications.length === 0 ? (
+                        <div style={{ color: '#94a3b8', fontSize: '0.875rem', textAlign: 'center', padding: '0.5rem 0' }}>
+                          No recent announcements from admin.
+                        </div>
+                      ) : (
+                        dbNotifications.slice(0, 3).map((n: any) => (
+                          <div key={n._id} style={{ borderLeft: '3px solid var(--primary)', paddingLeft: '0.5rem', fontSize: '0.825rem' }}>
+                            <div style={{ color: 'var(--text-main)', fontWeight: 500 }}>{n.message}</div>
+                            <div style={{ fontSize: '0.7rem', color: '#94a3b8', marginTop: '0.15rem' }}>
+                              {new Date(n.sentAt).toLocaleDateString()} {new Date(n.sentAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                            </div>
+                          </div>
+                        ))
+                      )}
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
